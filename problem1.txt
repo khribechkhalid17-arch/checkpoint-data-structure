@@ -1,0 +1,83 @@
+
+
+Start
+
+    Var set1 = [3, 1, 7, 9]   : int array
+    Var set2 = [2, 4, 1, 9, 3] : int array
+    Var disc = []              : int array
+    Var i, j, d, sum           : int
+    Var found                  : bool
+
+Begin
+
+    sum ← 0
+    d   ← 0
+
+
+
+    for i from 0 to 3 do
+
+        found ← false
+
+        for j from 0 to 4 do        
+            if set1[i] = set2[j] then
+                found ← true
+            end if
+        end for
+
+        if found = false then
+            disc[d] ← set1[i]       
+            d ← d + 1
+        end if
+
+    end for
+
+   
+    for i from 0 to 4 do
+
+        found ← false
+
+        for j from 0 to 3 do        
+            if set2[i] = set1[j] then
+                found ← true
+            end if
+        end for
+
+        if found = false then
+            disc[d] ← set2[i]      
+            d ← d + 1
+        end if
+
+    end for
+
+    for i from 0 to d - 1 do
+        sum ← sum + disc[i]
+    end for
+
+    write('Distinct elements : ', disc)
+    write('The sum is : ', sum)
+
+End
+
+
+  set1 = [3, 1, 7, 9]
+  set2 = [2, 4, 1, 9, 3]
+
+  Step 1 — set1 vs set2 :
+    3 → found in set2 → skip
+    1 → found in set2 → skip
+    7 → NOT found     → disc[0] = 7
+    9 → found in set2 → skip
+
+  Step 2 — set2 vs set1 :
+    2 → NOT found     → disc[1] = 2
+    4 → NOT found     → disc[2] = 4
+    1 → found in set1 → skip
+    9 → found in set1 → skip
+    3 → found in set1 → skip
+
+  disc = [7, 2, 4]
+  sum  = 7 + 2 + 4 = 13
+
+  Output → The sum is : 13
+
